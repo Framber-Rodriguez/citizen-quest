@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — December 2026
+
+- Optional **Sign in with Google** to save progress on any device (Firebase, free plan)
+- Anonymous usage counts and a new **Community** page: devices, active users, top states, finished practice
+- Setting to turn off anonymous counts; About → Privacy lists exactly what is collected
+- Setup guide: docs/FIREBASE_SETUP.md; access rules: firestore.rules
+
 ## 1.1.0 — December 2026
 
 - Menu organized into **Study**, **Practice** and **You**, with a "More" menu on phones

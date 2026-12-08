@@ -11,6 +11,8 @@ import * as guide from "./views/guide.js";
 import * as mystate from "./views/state.js";
 import * as about from "./views/about.js";
 import * as more from "./views/more.js";
+import * as stats from "./views/stats.js";
+import { startCloud, cloudReady } from "./cloud.js";
 
 // Every screen, its menu group, and how it is labeled.
 export const GROUPS = [
@@ -27,6 +29,7 @@ export const ROUTES = {
   english: { view: english, group: "practice", icon: "english", label: () => t("Reading & writing", "Lectura y escritura"), short: () => t("English", "Inglés"), desc: () => t("The English test: read and write sentences", "El examen de inglés: lee y escribe oraciones") },
   interview: { view: interview, group: "practice", icon: "interview", label: () => t("Practice interview", "Entrevista de práctica"), short: () => t("Interview", "Entrevista"), desc: () => t("Like the real civics test: 12 right to pass", "Como el examen real: 12 correctas para pasar") },
   state: { view: mystate, group: "you", icon: "pin", label: () => t("My state & settings", "Mi estado y ajustes"), desc: () => t("ZIP code, your officials, language and sounds", "Código postal, tus funcionarios, idioma y sonidos") },
+  stats: { view: stats, group: "you", icon: "people", label: () => t("Community", "Comunidad"), desc: () => t("How many people study with Citizen Quest", "Cuántas personas estudian con Citizen Quest") },
   about: { view: about, group: "you", icon: "info", label: () => t("About", "Acerca de"), desc: () => t("Sources, privacy and how to report a mistake", "Fuentes, privacidad y cómo reportar un error") },
   more: { view: more, group: null, icon: "menu", label: () => t("More", "Más") },
 };
@@ -134,6 +137,9 @@ function welcome() {
 chrome();
 show(location.hash.slice(1) || "home");
 if (!store.welcomed) welcome();
+
+// Optional Google sign-in and anonymous usage counts (only when js/firebase-config.js is filled in).
+if (cloudReady) addEventListener("load", () => startCloud(() => app.refresh()));
 
 // Offline use and "Add to Home Screen".
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {

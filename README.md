@@ -31,6 +31,8 @@ step-by-step study path, how ready you are in each topic, and your state's answe
 | **English test** | 34 reading questions and 34 writing sentences built only from the official USCIS word lists. Tap a word to hear it, read to the app with the microphone (where supported), or write what you hear and get word-by-word feedback |
 | **Study guide** | Every question and answer on one page, searchable and printable |
 | **About** | Sources, privacy, disclaimer and how to report a mistake |
+| **Community** | How many people use the app: devices, active users, top states, finished practice (anonymous) |
+| **Save progress** | Optional sign-in with Google to keep progress on any device |
 | **My state** | Enter a ZIP code and the state questions (senators, governor, capital, representative) change to your answers |
 
 ### Answers for your state
@@ -52,6 +54,9 @@ css/app.css             all styles (light and dark mode, phone and desktop)
 js/
   main.js               start-up, router, header, welcome dialog
   store.js              saved progress and settings (localStorage)
+  cloud.js              Firebase: optional Google sign-in and anonymous usage counts
+  account.js            the "Save your progress" card
+  firebase-config.js    Firebase project settings (empty = cloud features off)
   ui.js                 helpers: translation, speech, sounds, confetti, icons
   officials.js          turns the learner's state into answers for questions 23, 29, 61, 62
   card.js               the question card shared by all study modes
@@ -82,6 +87,12 @@ node scripts/serve.mjs
 ```
 
 Then open <http://localhost:8080>.
+
+## Usage numbers and sign-in (Firebase, free)
+
+The app can count how many devices use it and let learners sign in with Google to save progress.
+Both use Firebase's free plan and are optional for learners. Setup: [docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md).
+Access rules: [firestore.rules](firestore.rules). What is collected is listed on the app's About → Privacy page.
 
 ## Keep the answers up to date
 

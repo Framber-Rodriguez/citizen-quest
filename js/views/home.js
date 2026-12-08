@@ -5,6 +5,8 @@ import { CIVICS } from "../data/civics.js";
 import { PAIRS } from "../data/english.js";
 import { officials, placeName, catName } from "../officials.js";
 import { SENATE_CHANGE } from "../data/states.js";
+import { accountCard, wireAccount } from "../account.js";
+import { cloudReady, currentUser } from "../cloud.js";
 
 const bar = (label, have, total, href) => `
   <a class="meter" href="#${href}">
@@ -121,5 +123,7 @@ export function render(root, app) {
       <div class="legend"><span><i></i>${t("Not seen", "Sin ver")}</span><span><i class="l0"></i>${t("Learning", "Aprendiendo")}</span><span><i class="l1"></i>${t("Getting there", "Vas bien")}</span><span><i class="l2"></i>${t("Almost", "Casi")}</span><span><i class="l3"></i>${t("Learned", "Aprendida")}</span></div>
     </section>`;
 
+  if (cloudReady && !currentUser() && seen > 0) root.querySelector(".path").closest("section").insertAdjacentHTML("afterend", `<div class="section">${accountCard(true)}</div>`);
+  wireAccount(root);
   root.querySelectorAll(".cell").forEach(b => b.onclick = () => app.openCard(+b.dataset.n));
 }

@@ -337,3 +337,14 @@ main:focus { outline: none; }
 .creator h2 { margin: 0 0 4px; }
 .avatar { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 800; font-size: 22px; box-shadow: 0 0 0 4px var(--accent-soft); }
 @media (max-width: 480px) { .creator { align-items: flex-start; } .avatar { width: 52px; height: 52px; font-size: 18px; } }
+
+/* Account (optional Google sign-in) */
+.account h2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.account .btn.google { margin-top: 14px; background: #fff; color: #1f1f1f; border: 1.5px solid #dadce0; }
+.account .btn.google svg { width: 20px; height: 20px; }
+.account .who { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.account .who img, .account .avatar { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.account .avatar { display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 800; font-size: 20px; text-transform: uppercase; }
+.account .who small { display: block; color: var(--muted); }
+.card h2 > svg { width: 22px; height: 22px; vertical-align: -3px; color: var(--brand); }
+@media (prefers-color-scheme: dark) { .card h2 > svg { color: #8fb1ff; } }

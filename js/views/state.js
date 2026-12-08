@@ -4,6 +4,8 @@ import { t, esc, icon, fmtDate, $ } from "../ui.js";
 import { STATES, SENATE_CHANGE, DATA_CHECKED } from "../data/states.js";
 import { stateFromZip } from "../data/zip.js";
 import { officials, placeName } from "../officials.js";
+import { accountCard, wireAccount } from "../account.js";
+import { cloudReady } from "../cloud.js";
 
 export const REPO = "https://github.com/Framber-Rodriguez/citizen-quest";
 
@@ -24,6 +26,7 @@ export function render(root, app) {
 
   root.innerHTML = `
     <div class="pagehead"><h1>${t("My state & settings", "Mi estado y ajustes")}</h1><p>${t("Four civics questions depend on where you live. Your ZIP code only stays on this device — it is never sent anywhere.", "Cuatro preguntas dependen de dónde vives. Tu código postal se queda solo en este aparato; nunca se envía a ningún lugar.")}</p></div>
+    ${cloudReady ? `<div class="section" style="margin-top:0;margin-bottom:16px">${accountCard(false)}</div>` : ""}
     <div class="grid2">
       <div class="card">
         <h2>${icon("pin")} ${t("Where you live", "Dónde vives")}</h2>
@@ -65,6 +68,7 @@ export function render(root, app) {
         <label class="check"><input type="checkbox" id="auto" ${store.auto ? "checked" : ""}> ${t("Read questions out loud automatically", "Leer las preguntas en voz alta automáticamente")}</label>
         <label class="check"><input type="checkbox" id="sound" ${store.sound ? "checked" : ""}> ${t("Game sounds", "Sonidos del juego")}</label>
         <label class="check"><input type="checkbox" id="timer" ${store.timer ? "checked" : ""}> ${t("Timer in the quiz game", "Reloj en el juego de preguntas")}</label>
+        ${cloudReady ? `<label class="check"><input type="checkbox" id="share" ${store.share ? "checked" : ""}> ${t("Share anonymous usage counts (no name, email or ZIP code)", "Compartir conteos anónimos de uso (sin nombre, correo ni código postal)")}</label>` : ""}
       </div>
       <div class="card">
         <h2>${t("Your progress", "Tu progreso")}</h2>
@@ -87,7 +91,8 @@ export function render(root, app) {
   };
   $("#pick", root).onchange = e => { if (e.target.value !== store.state) store.rep = ""; store.state = e.target.value; save(); app.refresh(); };
   $("#rep", root)?.addEventListener("change", e => { store.rep = e.target.value.trim(); save(); app.refresh(); });
-  for (const k of ["es", "auto", "sound", "timer"]) $("#" + k, root).onchange = e => { store[k] = e.target.checked; save(); app.refresh(); };
+  wireAccount(root);
+  for (const k of ["es", "auto", "sound", "timer", "share"]) if ($("#" + k, root)) $("#" + k, root).onchange = e => { store[k] = e.target.checked; save(); app.refresh(); };
   $("#reset", root).onclick = () => { if (confirm(t("Erase all your progress? This cannot be undone.", "¿Borrar todo tu progreso? No se puede deshacer."))) { resetProgress(); app.refresh(); } };
   if (store.zip && !store.state) msg.textContent = "";
   if (o && store.zip) { msg.style.color = "var(--ok)"; msg.textContent = t(`ZIP ${store.zip} → ${placeName(o)}`, `Código ${store.zip} → ${placeName(o)}`); }

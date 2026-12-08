@@ -4,6 +4,7 @@ import { t, esc, icon, shuffle, say, beep, confetti, toTop, $ } from "../ui.js";
 import { CIVICS } from "../data/civics.js";
 import { resolve } from "../officials.js";
 import { meta, answer } from "../card.js";
+import { track } from "../cloud.js";
 
 const ASK = 20, PASS = 12, FAIL = 9;
 let run = null;
@@ -72,6 +73,7 @@ function renderEnd(root) {
   const passed = run.right >= PASS;
   const score = run.right;
   store.interviews = (store.interviews || 0) + 1;
+  track("interview_done"); if (passed) track("interview_passed");
   if (score > (store.best || 0)) store.best = score;
   save();
   if (passed) confetti();

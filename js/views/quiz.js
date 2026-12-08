@@ -4,6 +4,7 @@ import { t, esc, icon, shuffle, say, beep, confetti, toTop, SHAPES, $ } from "..
 import { CIVICS } from "../data/civics.js";
 import { resolve } from "../officials.js";
 import { meta, answer } from "../card.js";
+import { track } from "../cloud.js";
 
 const ROUND = 10, SECONDS = 20;
 let game = null, timer = null;
@@ -97,7 +98,7 @@ function renderQuestion(root) {
 }
 
 function renderEnd(root) {
-  store.pts += game.pts; store.quizzes = (store.quizzes || 0) + 1; save();
+  store.pts += game.pts; store.quizzes = (store.quizzes || 0) + 1; save(); track("quiz_done");
   const { right, list, results } = game;
   const great = right >= Math.ceil(list.length * 0.8);
   if (great) confetti();

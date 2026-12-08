@@ -2,6 +2,7 @@
 import { store, save } from "../store.js";
 import { t, esc, icon, shuffle, say, canSpeak, canListen, listen, beep, confetti, toTop, $ } from "../ui.js";
 import { PAIRS, READING_WORDS, WRITING_WORDS, GROUP_ES, WORD_ES } from "../data/english.js";
+import { track } from "../cloud.js";
 
 const ui = { tab: "read", round: null };
 
@@ -145,6 +146,7 @@ function renderWrite(pane, root) {
 
 function renderRoundEnd(pane, root) {
   const r = ui.round, passed = r.results.includes(true);
+  if (!r.tracked) { r.tracked = true; track("english_round"); if (passed) track("english_passed"); }
   if (passed) confetti();
   const label = r.kind === "r" ? t("reading", "lectura") : t("writing", "escritura");
   pane.innerHTML = `

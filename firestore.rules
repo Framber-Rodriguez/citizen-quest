@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// Citizen Quest — who can read and write what.
+// Paste this into Firebase console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function shortText(v, max) { return v is string && v.size() <= max; }
+
+    function validVisitor(d) {
+      return d.keys().hasOnly(['first', 'last', 'state', 'lang', 'device', 'signedIn'])
+        && d.last == request.time
+        && shortText(d.state, 2)
+        && d.lang in ['en', 'es']
+        && d.device in ['phone', 'computer']
+        && d.signedIn is bool;
+    }
+
+    // One document per device, named by a random ID made on the device. No personal data.
+    // Anyone can read these (they power the public "Community" numbers).
+    match /visitors/{id} {
+      allow read: if true;
+      allow create: if id.size() >= 16 && id.size() <= 40
+        && validVisitor(request.resource.data)
+        && request.resource.data.first == request.time;
+      allow update: if validVisitor(request.resource.data)
+        && request.resource.data.first == resource.data.first;
+      allow delete: if false;
+    }
+
+    // Finished practice (anonymous). Can be added, never changed.
+    match /events/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['kind', 'at', 'state', 'vid'])
+        && request.resource.data.kind in ['quiz_done', 'interview_done', 'interview_passed', 'english_round', 'english_passed']
+        && request.resource.data.at == request.time
+        && shortText(request.resource.data.state, 2)
+        && shortText(request.resource.data.vid, 40);
+      allow update, delete: if false;
+    }
+
+    // A signed-in learner's progress. Only that learner can read or write it.
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['progress', 'updated'])
+        && request.resource.data.progress is map;
+    }
+  }
+}
