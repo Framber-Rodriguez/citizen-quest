@@ -14,6 +14,9 @@ const DEFAULTS = {
   sound: true,
   timer: true,
   welcomed: false,
+  last: "",       // last study screen, for "continue where you left off"
+  quizzes: 0,     // quiz games finished
+  interviews: 0,  // practice interviews finished
 };
 
 export const store = { ...DEFAULTS };

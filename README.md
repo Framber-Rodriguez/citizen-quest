@@ -19,6 +19,9 @@ phones and computers, and it can be added to the home screen and used offline.
 
 ## What's inside
 
+The app is organized in three parts: **Study**, **Practice** and **You**. The home page shows a
+step-by-step study path, how ready you are in each topic, and your state's answers.
+
 | | |
 | --- | --- |
 | **Flashcards** | All 128 questions of the 2025 civics test, each with an "in easy words" explanation |
@@ -26,6 +29,7 @@ phones and computers, and it can be added to the home screen and used offline.
 | **Practice interview** | Works like the real test: up to 20 questions, 12 right to pass, 9 wrong ends it |
 | **English test** | 34 reading questions and 34 writing sentences built only from the official USCIS word lists. Tap a word to hear it, read to the app with the microphone (where supported), or write what you hear and get word-by-word feedback |
 | **Study guide** | Every question and answer on one page, searchable and printable |
+| **About** | Sources, privacy, disclaimer and how to report a mistake |
 | **My state** | Enter a ZIP code and the state questions (senators, governor, capital, representative) change to your answers |
 
 ### Answers for your state
@@ -55,7 +59,7 @@ js/
     states.js           senators, governors and capitals for every state and territory
     zip.js              ZIP code → state
     english.js          reading and writing sentences, USCIS word lists
-  views/                one file per screen (home, cards, quiz, interview, english, guide, state)
+  views/                one file per screen (home, cards, guide, quiz, english, interview, state, about, more)
 icons/                  app icons
 scripts/
   check-data.mjs        checks all the data (runs on every push)
@@ -81,7 +85,7 @@ Then open <http://localhost:8080>.
 ## Keep the answers up to date
 
 Officials change after elections. See [docs/UPDATING.md](docs/UPDATING.md). Found a mistake?
-[Open an issue](https://github.com/Framber-Rodriguez/citizen-quest/issues).
+[Report it](https://github.com/Framber-Rodriguez/citizen-quest/issues/new/choose). See also [CONTRIBUTING.md](CONTRIBUTING.md) and the [CHANGELOG](CHANGELOG.md).
 
 ## License
 

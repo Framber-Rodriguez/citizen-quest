@@ -1,0 +1,27 @@
+name: Wrong or outdated answer
+description: An answer is wrong, or an official (senator, governor, etc.) has changed.
+title: "Answer: Q"
+labels: ["data"]
+body:
+  - type: input
+    id: question
+    attributes:
+      label: Question number
+      placeholder: "e.g. 61"
+    validations:
+      required: true
+  - type: input
+    id: state
+    attributes:
+      label: State or territory (if it is a state question)
+      placeholder: "e.g. Texas"
+  - type: textarea
+    id: correct
+    attributes:
+      label: What should the answer be?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (official website or news link)

@@ -71,7 +71,9 @@ function renderQuestion(root) {
 function renderEnd(root) {
   const passed = run.right >= PASS;
   const score = run.right;
-  if (score > (store.best || 0)) { store.best = score; save(); }
+  store.interviews = (store.interviews || 0) + 1;
+  if (score > (store.best || 0)) store.best = score;
+  save();
   if (passed) confetti();
   const missed = run.list.slice(0, run.marks.length).filter((_, k) => !run.marks[k]);
   root.innerHTML = `

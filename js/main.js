@@ -9,22 +9,35 @@ import * as interview from "./views/interview.js";
 import * as english from "./views/english.js";
 import * as guide from "./views/guide.js";
 import * as mystate from "./views/state.js";
+import * as about from "./views/about.js";
+import * as more from "./views/more.js";
 
-const ROUTES = {
-  home: { view: home, icon: "home", label: () => t("Home", "Inicio") },
-  cards: { view: cards, icon: "cards", label: () => t("Flashcards", "Tarjetas"), short: () => t("Cards", "Tarjetas") },
-  quiz: { view: quiz, icon: "quiz", label: () => t("Quiz game", "Juego"), short: () => t("Quiz", "Juego") },
-  interview: { view: interview, icon: "interview", label: () => t("Practice interview", "Entrevista"), short: () => t("Interview", "Entrevista") },
-  english: { view: english, icon: "english", label: () => t("Reading & writing", "Lectura y escritura"), short: () => t("English", "Inglés") },
-  guide: { view: guide, icon: "guide", label: () => t("Study guide", "Guía de estudio") },
-  state: { view: mystate, icon: "pin", label: () => t("My state & settings", "Mi estado y ajustes") },
+// Every screen, its menu group, and how it is labeled.
+export const GROUPS = [
+  ["", () => ""],
+  ["study", () => t("Study", "Estudiar")],
+  ["practice", () => t("Practice", "Practicar")],
+  ["you", () => t("You", "Tú")],
+];
+export const ROUTES = {
+  home: { view: home, group: "", icon: "home", label: () => t("Home", "Inicio") },
+  cards: { view: cards, group: "study", icon: "cards", label: () => t("Flashcards", "Tarjetas"), short: () => t("Cards", "Tarjetas"), desc: () => t("Learn each question with easy explanations", "Aprende cada pregunta con explicaciones fáciles") },
+  guide: { view: guide, group: "study", icon: "guide", label: () => t("Study guide", "Guía de estudio"), desc: () => t("All 128 answers on one page. Search or print", "Las 128 respuestas en una página. Busca o imprime") },
+  quiz: { view: quiz, group: "practice", icon: "quiz", label: () => t("Quiz game", "Juego de preguntas"), short: () => t("Quiz", "Juego"), desc: () => t("Pick the right color and win points", "Escoge el color correcto y gana puntos") },
+  english: { view: english, group: "practice", icon: "english", label: () => t("Reading & writing", "Lectura y escritura"), short: () => t("English", "Inglés"), desc: () => t("The English test: read and write sentences", "El examen de inglés: lee y escribe oraciones") },
+  interview: { view: interview, group: "practice", icon: "interview", label: () => t("Practice interview", "Entrevista de práctica"), short: () => t("Interview", "Entrevista"), desc: () => t("Like the real civics test: 12 right to pass", "Como el examen real: 12 correctas para pasar") },
+  state: { view: mystate, group: "you", icon: "pin", label: () => t("My state & settings", "Mi estado y ajustes"), desc: () => t("ZIP code, your officials, language and sounds", "Código postal, tus funcionarios, idioma y sonidos") },
+  about: { view: about, group: "you", icon: "info", label: () => t("About", "Acerca de"), desc: () => t("Sources, privacy and how to report a mistake", "Fuentes, privacidad y cómo reportar un error") },
+  more: { view: more, group: null, icon: "menu", label: () => t("More", "Más") },
 };
-const TABS = ["home", "cards", "quiz", "interview", "english"];
+const TABS = ["home", "cards", "interview", "english", "more"];
 
 const main = $("#app");
 let current = "";
 
 const app = {
+  routes: ROUTES,
+  groups: GROUPS,
   /** Re-draw everything (after a language, state or setting change). */
   refresh() { chrome(); show(current, true); },
   openCard(n) { cards.openAt(n); location.hash = "#cards"; if (current === "cards") show("cards", true); },
@@ -39,28 +52,48 @@ function chrome() {
   $("#langBtn").innerHTML = `${icon("globe")} <span>${store.es ? "English" : "Español"}</span>`;
   $("#langBtn").setAttribute("aria-label", store.es ? "Switch to English only" : "Mostrar ayuda en español");
   $("#tagline").textContent = t("U.S. citizenship test practice", "Práctica del examen de ciudadanía");
-  $("#sidenav").innerHTML = Object.entries(ROUTES).map(([k, r]) => (k === "guide" ? "<hr>" : "") + `<a href="#${k}" data-r="${k}">${icon(r.icon)}<span>${r.label()}</span></a>`).join("");
+  $("#sidenav").innerHTML = GROUPS.map(([g, name]) => {
+    const links = Object.entries(ROUTES).filter(([, r]) => r.group === g).map(([k, r]) => `<a href="#${k}" data-r="${k}">${icon(r.icon)}<span>${r.label()}</span></a>`).join("");
+    return (g ? `<p class="navlabel">${name()}</p>` : "") + links;
+  }).join("");
   $("#tabbar").innerHTML = TABS.map(k => `<a href="#${k}" data-r="${k}">${icon(ROUTES[k].icon)}<span>${(ROUTES[k].short || ROUTES[k].label)()}</span></a>`).join("");
+  const link = k => `<a href="#${k}">${ROUTES[k].label()}</a>`;
   $("#footer").innerHTML = `
-    <p><b>Citizen Quest</b> · ${t("A free, independent study tool. It is not affiliated with USCIS or any government agency.", "Una herramienta de estudio gratuita e independiente. No está afiliada con USCIS ni con ninguna agencia del gobierno.")}
-    ${t("Questions and answers follow the official 2025 civics test (128 questions). Always check", "Las preguntas y respuestas siguen el examen oficial de civismo 2025 (128 preguntas). Siempre revisa")} <a href="https://www.uscis.gov/citizenship" target="_blank" rel="noopener">uscis.gov</a>.</p>
-    <p><a href="#guide">${t("Study guide", "Guía de estudio")}</a> · <a href="#state">${t("Settings", "Ajustes")}</a> · <a href="${mystate.REPO}" target="_blank" rel="noopener">GitHub</a> · ${t("MIT license", "Licencia MIT")}</p>`;
+    <div class="foot">
+      <div class="foot-brand">
+        <b>Citizen Quest</b>
+        <p>${t("Free practice for the U.S. citizenship test, in English and Spanish.", "Práctica gratis para el examen de ciudadanía de EE. UU., en inglés y español.")}</p>
+        <p class="disclaimer">${t("An independent study tool. Not affiliated with USCIS or any government agency. For official information, visit", "Una herramienta de estudio independiente. No está afiliada con USCIS ni con ninguna agencia del gobierno. Para información oficial, visita")} <a href="https://www.uscis.gov/citizenship" target="_blank" rel="noopener">uscis.gov</a>.</p>
+      </div>
+      <nav aria-label="${t("Study", "Estudiar")}"><b>${t("Study", "Estudiar")}</b>${["cards", "guide", "quiz", "english", "interview"].map(link).join("")}</nav>
+      <nav aria-label="${t("Project", "Proyecto")}"><b>${t("Project", "Proyecto")}</b>${link("about")}<a href="#about/privacy">${t("Privacy", "Privacidad")}</a><a href="${mystate.REPO}" target="_blank" rel="noopener">${t("Source code", "Código fuente")}</a><a href="${mystate.REPO}/issues/new/choose" target="_blank" rel="noopener">${t("Report a mistake", "Reportar un error")}</a></nav>
+    </div>
+    <p class="foot-legal">© 2026 Framber Rodriguez · ${t("Open source under the MIT license", "Código abierto bajo la licencia MIT")} · ${t("Questions follow the 2025 civics test (128 questions)", "Preguntas del examen de civismo 2025 (128 preguntas)")}</p>`;
   markNav();
 }
 
 function markNav() {
-  $$("[data-r]").forEach(a => { const on = a.dataset.r === current; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  const tab = TABS.includes(current) ? current : "more";
+  $$("[data-r]").forEach(a => { const on = a.closest("#tabbar") ? a.dataset.r === tab : a.dataset.r === current; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
 }
 
 function show(name, keepScroll) {
-  const route = ROUTES[name] ? name : "home";
+  const [base, sub] = String(name).split("/");
+  const route = ROUTES[base] ? base : "home";
   if (current && current !== route) ROUTES[current].view.leave?.();
   try { speechSynthesis.cancel(); } catch { /* no speech */ }
   const y = scrollY;
   current = route;
   ROUTES[route].view.render(main, app);
+  // Section label above each page title, e.g. "PRACTICE".
+  const group = GROUPS.find(([g]) => g && g === ROUTES[route].group);
+  const head = main.querySelector(".pagehead");
+  if (group && head) head.insertAdjacentHTML("afterbegin", `<p class="eyebrow">${group[1]()}</p>`);
+  if (ROUTES[route].group && ROUTES[route].group !== "you" && route !== store.last) { store.last = route; save(); }
   markNav();
-  if (keepScroll) scrollTo(0, y); else { scrollTo(0, 0); main.focus({ preventScroll: true }); }
+  const target = sub && document.getElementById(sub);
+  if (target) target.scrollIntoView();
+  else if (keepScroll) scrollTo(0, y); else { scrollTo(0, 0); main.focus({ preventScroll: true }); }
 }
 
 addEventListener("hashchange", () => show(location.hash.slice(1)));

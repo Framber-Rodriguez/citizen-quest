@@ -97,7 +97,7 @@ function renderQuestion(root) {
 }
 
 function renderEnd(root) {
-  store.pts += game.pts; save();
+  store.pts += game.pts; store.quizzes = (store.quizzes || 0) + 1; save();
   const { right, list, results } = game;
   const great = right >= Math.ceil(list.length * 0.8);
   if (great) confetti();
