@@ -62,13 +62,14 @@ function chrome() {
     <div class="foot">
       <div class="foot-brand">
         <b>Citizen Quest</b>
+        <p class="byline">${t("Created by", "Creado por")} Framber Rodriguez</p>
         <p>${t("Free practice for the U.S. citizenship test, in English and Spanish.", "Práctica gratis para el examen de ciudadanía de EE. UU., en inglés y español.")}</p>
         <p class="disclaimer">${t("An independent study tool. Not affiliated with USCIS or any government agency. For official information, visit", "Una herramienta de estudio independiente. No está afiliada con USCIS ni con ninguna agencia del gobierno. Para información oficial, visita")} <a href="https://www.uscis.gov/citizenship" target="_blank" rel="noopener">uscis.gov</a>.</p>
       </div>
       <nav aria-label="${t("Study", "Estudiar")}"><b>${t("Study", "Estudiar")}</b>${["cards", "guide", "quiz", "english", "interview"].map(link).join("")}</nav>
       <nav aria-label="${t("Project", "Proyecto")}"><b>${t("Project", "Proyecto")}</b>${link("about")}<a href="#about/privacy">${t("Privacy", "Privacidad")}</a><a href="${mystate.REPO}" target="_blank" rel="noopener">${t("Source code", "Código fuente")}</a><a href="${mystate.REPO}/issues/new/choose" target="_blank" rel="noopener">${t("Report a mistake", "Reportar un error")}</a></nav>
     </div>
-    <p class="foot-legal">© 2026 Framber Rodriguez · ${t("Open source under the MIT license", "Código abierto bajo la licencia MIT")} · ${t("Questions follow the 2025 civics test (128 questions)", "Preguntas del examen de civismo 2025 (128 preguntas)")}</p>`;
+    <p class="foot-legal">${t("Created by", "Creado por")} Framber Rodriguez · © 2026 · ${t("Open source under the MIT license", "Código abierto bajo la licencia MIT")} · ${t("Questions follow the 2025 civics test (128 questions)", "Preguntas del examen de civismo 2025 (128 preguntas)")}</p>`;
   markNav();
 }
 
@@ -106,7 +107,7 @@ function welcome() {
   const d = $("#welcome");
   const draw = () => {
     d.innerHTML = `
-      <div class="head"><h2 id="welcome-title">${t("Welcome to Citizen Quest", "Bienvenido a Citizen Quest")}</h2><p style="margin:6px 0 0;opacity:.9">${t("Free practice for the U.S. citizenship test.", "Práctica gratis para el examen de ciudadanía de EE. UU.")}</p></div>
+      <div class="head"><h2 id="welcome-title">${t("Welcome to Citizen Quest", "Bienvenido a Citizen Quest")}</h2><p style="margin:6px 0 0;opacity:.9">${t("Free practice for the U.S. citizenship test.", "Práctica gratis para el examen de ciudadanía de EE. UU.")}</p><p class="byline light">${t("Created by", "Creado por")} Framber Rodriguez</p></div>
       <form method="dialog" class="body" id="wform">
         <div><b>${t("Language help", "Idioma de ayuda")}</b>
           <div class="seg" style="margin-top:8px"><button type="button" data-es="0" class="${store.es ? "" : "on"}">English only</button><button type="button" data-es="1" class="${store.es ? "on" : ""}">English + Español</button></div>

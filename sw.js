@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever files change so phones get the new copy.
-const VERSION = "cq-2026-12-07c";
+const VERSION = "cq-2026-12-08-credit";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/main.js", "js/store.js", "js/ui.js", "js/officials.js", "js/card.js",

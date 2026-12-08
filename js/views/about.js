@@ -10,11 +10,19 @@ export function render(root) {
     <div class="pagehead"><h1>${t("About Citizen Quest", "Acerca de Citizen Quest")}</h1>
       <p>${t("A free, open-source study app that helps people prepare for the U.S. naturalization interview.", "Una app de estudio gratuita y de código abierto que ayuda a prepararse para la entrevista de naturalización de EE. UU.")}</p></div>
 
+    <div class="card creator">
+      <span class="avatar" aria-hidden="true">FR</span>
+      <div>
+        <p class="eyebrow">${t("Created by", "Creado por")}</p>
+        <h2>Framber Rodriguez</h2>
+        <p class="muted">${t("Citizen Quest is a personal project by Framber Rodriguez, made for immigrants across the United States who are preparing for their citizenship test.", "Citizen Quest es un proyecto personal de Framber Rodriguez, creado para los inmigrantes de todo Estados Unidos que se preparan para su examen de ciudadanía.")}</p>
+      </div>
+    </div>
+
     <div class="doc">
       <section class="card" id="mission">
         <h2>${t("Why it exists", "Por qué existe")}</h2>
         <p>${t("Many people studying for citizenship are learning English at the same time. Citizen Quest explains every answer in easy words, reads questions out loud, offers Spanish help, and turns practice into a game — so anyone can learn, even with no background.", "Muchas personas que estudian para la ciudadanía también están aprendiendo inglés. Citizen Quest explica cada respuesta con palabras fáciles, lee las preguntas en voz alta, ofrece ayuda en español y convierte la práctica en un juego, para que cualquier persona pueda aprender, aunque no sepa nada del tema.")}</p>
-        <p>${t("Created by Framber Rodriguez as a personal project for learners across the United States.", "Creado por Framber Rodriguez como un proyecto personal para estudiantes de todo Estados Unidos.")}</p>
       </section>
 
       <section class="card" id="sources">

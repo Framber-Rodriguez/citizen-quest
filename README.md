@@ -4,6 +4,7 @@
 
 <p align="center">
   Free practice for the U.S. citizenship test, in English and Spanish.<br>
+  Created by <b>Framber Rodriguez</b><br>
   <b><a href="https://framber-rodriguez.github.io/citizen-quest/">Open the app →</a></b>
 </p>
 
@@ -86,6 +87,11 @@ Then open <http://localhost:8080>.
 
 Officials change after elections. See [docs/UPDATING.md](docs/UPDATING.md). Found a mistake?
 [Report it](https://github.com/Framber-Rodriguez/citizen-quest/issues/new/choose). See also [CONTRIBUTING.md](CONTRIBUTING.md) and the [CHANGELOG](CHANGELOG.md).
+
+## Creator
+
+Citizen Quest was created by **Framber Rodriguez** as a personal project to help immigrants
+across the United States prepare for the citizenship test.
 
 ## License
 

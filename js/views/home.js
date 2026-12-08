@@ -62,6 +62,7 @@ export function render(root, app) {
           ${last && seen ? `<a class="btn primary big" href="#${store.last}">${t("Continue", "Continuar")}: ${last.label()}</a>` : `<a class="btn primary big" href="#cards">${t("Start studying", "Empezar a estudiar")}</a>`}
           <a class="btn ghost big" href="#interview">${t("Practice interview", "Entrevista de práctica")}</a>
         </div>
+        <p class="byline light" style="margin-top:16px">${t("Created by", "Creado por")} Framber Rodriguez</p>
       </div>
       <div class="ring" style="--p:${Math.round((learned / 128) * 100)}" role="img" aria-label="${learned} ${t("of 128 learned", "de 128 aprendidas")}"><div><span><b>${learned}</b><br>${t("of 128 learned", "de 128 aprendidas")}</span></div></div>
     </section>
