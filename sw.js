@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever files change so phones get the new copy.
-const VERSION = "cq-2026-12-07b";
+const VERSION = "cq-2026-12-07c";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/main.js", "js/store.js", "js/ui.js", "js/officials.js", "js/card.js",
@@ -18,9 +18,13 @@ self.addEventListener("activate", e => {
 // Network first (so updates show up), falling back to the saved copy when offline.
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  const own = new URL(e.request.url).origin === location.origin;
+  // Our own files: always ask the server if there is a newer copy (skips the browser's 10-minute cache),
+  // so after an update every file comes from the same version.
+  const req = own ? new Request(e.request.url, { cache: "no-cache", credentials: "same-origin" }) : e.request;
   e.respondWith(
-    fetch(e.request).then(res => {
-      if (res.ok && new URL(e.request.url).origin === location.origin) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
+    fetch(req).then(res => {
+      if (res.ok && own) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
       return res;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("./")))
   );
